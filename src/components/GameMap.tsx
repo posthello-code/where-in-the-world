@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useCallback, useState } from "react";
-import { Map, StyleSpecification } from "react-map-gl/maplibre";
+import { Map } from "react-map-gl/maplibre";
 import { DeckGL } from "@deck.gl/react";
 import { Location, MapStyle } from "../types/game";
+import { StyleSpecification } from "maplibre-gl";
 
 interface GameMapProps {
   targetLocation: Location | null;
@@ -90,7 +91,7 @@ const GameMap: React.FC<GameMapProps> = ({
 
       setViewState(newViewState);
     },
-    [viewState.zoom]
+    [viewState.zoom],
   );
 
   // Update view state when game zoom or target location changes

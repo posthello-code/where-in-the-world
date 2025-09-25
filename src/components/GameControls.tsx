@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 interface GameControlsProps {
   onNewGame: () => void;
@@ -6,7 +6,11 @@ interface GameControlsProps {
   gameActive: boolean;
 }
 
-const GameControls: React.FC<GameControlsProps> = ({ onNewGame, onGiveUp, gameActive }) => {
+const GameControls: React.FC<GameControlsProps> = ({
+  onNewGame,
+  onGiveUp,
+  gameActive,
+}) => {
   return (
     <div className="game-controls">
       <button onClick={onNewGame} className="btn">

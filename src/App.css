@@ -5,7 +5,7 @@
 }
 
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   margin: 0;
   padding: 0;
   background: #f0f2f5;
@@ -27,7 +27,7 @@ body {
 }
 
 .game-header {
-  background: linear-gradient(90deg, #4CAF50, #45a049);
+  background: linear-gradient(90deg, #4caf50, #45a049);
   color: white;
   padding: 20px;
   display: flex;
@@ -48,7 +48,8 @@ body {
   justify-content: center;
 }
 
-.score, .zoom-level {
+.score,
+.zoom-level {
   background: rgba(255, 255, 255, 0.2);
   padding: 8px 15px;
   border-radius: 20px;
@@ -74,7 +75,8 @@ body {
   gap: 15px;
 }
 
-.label-toggle, .map-style-toggle {
+.label-toggle,
+.map-style-toggle {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -134,11 +136,11 @@ body {
   background-color: white;
   transition: 0.3s;
   border-radius: 50%;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 .toggle-input:checked + .toggle-slider {
-  background-color: #4CAF50;
+  background-color: #4caf50;
 }
 
 .toggle-input:checked + .toggle-slider:before {
@@ -179,7 +181,7 @@ body {
 }
 
 .current-score {
-  color: #4CAF50;
+  color: #4caf50;
   font-size: 1.4rem;
 }
 
@@ -260,7 +262,7 @@ body {
   background-color: white;
   transition: 0.3s;
   border-radius: 50%;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 .reveal-toggle input:checked + .reveal-slider {
@@ -357,7 +359,7 @@ body {
 
 .zoom-btn:hover:not(:disabled) {
   background: #f8f9fa;
-  border-color: #4CAF50;
+  border-color: #4caf50;
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
@@ -457,7 +459,7 @@ body {
 }
 
 .guess-input:focus {
-  border-color: #4CAF50;
+  border-color: #4caf50;
   box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
 }
 
@@ -517,7 +519,7 @@ body {
   font-weight: 500;
   cursor: pointer;
   transition: all 0.3s ease;
-  background: linear-gradient(90deg, #4CAF50, #45a049);
+  background: linear-gradient(90deg, #4caf50, #45a049);
   color: white;
 }
 

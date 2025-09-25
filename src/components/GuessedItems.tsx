@@ -1,5 +1,5 @@
-import React from 'react';
-import { Location } from '../types/game';
+import React from "react";
+import { Location } from "../types/game";
 
 interface GuessedItemsProps {
   targetLocation: Location | null;
@@ -17,10 +17,19 @@ interface GuessedItemsProps {
     city: boolean;
     pointsOfInterest: boolean;
   };
-  onToggleReveal: (category: 'country' | 'province' | 'city' | 'pointsOfInterest') => void;
+  onToggleReveal: (
+    category: "country" | "province" | "city" | "pointsOfInterest",
+  ) => void;
 }
 
-const GuessedItems: React.FC<GuessedItemsProps> = ({ targetLocation, guessedItems, currentScore, showLabels, revealedCategories, onToggleReveal }) => {
+const GuessedItems: React.FC<GuessedItemsProps> = ({
+  targetLocation,
+  guessedItems,
+  currentScore,
+  showLabels,
+  revealedCategories,
+  onToggleReveal,
+}) => {
   if (!targetLocation) return null;
 
   const calculateMaxPoints = () => {
@@ -28,10 +37,10 @@ const GuessedItems: React.FC<GuessedItemsProps> = ({ targetLocation, guessedItem
 
     // Count available categories (not revealed)
     const availableCategories = [];
-    availableCategories.push('country'); // Always present
-    if (targetLocation.province) availableCategories.push('province');
-    availableCategories.push('city'); // Always present
-    availableCategories.push('pointsOfInterest'); // Always present
+    availableCategories.push("country"); // Always present
+    if (targetLocation.province) availableCategories.push("province");
+    availableCategories.push("city"); // Always present
+    availableCategories.push("pointsOfInterest"); // Always present
 
     // Calculate points for each category
     maxPoints += 1; // Country
@@ -47,7 +56,7 @@ const GuessedItems: React.FC<GuessedItemsProps> = ({ targetLocation, guessedItem
       // Province: 2-1 = 1
       // City: 3-1 = 2
       // POI: 5-1 = 4 each
-      maxPoints = 1 + (targetLocation.province ? 1 : 0) + 2 + (poiCount * 4);
+      maxPoints = 1 + (targetLocation.province ? 1 : 0) + 2 + poiCount * 4;
     }
 
     return maxPoints;
@@ -74,7 +83,7 @@ const GuessedItems: React.FC<GuessedItemsProps> = ({ targetLocation, guessedItem
               <input
                 type="checkbox"
                 checked={revealedCategories.country}
-                onChange={() => onToggleReveal('country')}
+                onChange={() => onToggleReveal("country")}
               />
               <span className="reveal-slider"></span>
               <span className="reveal-label">Reveal</span>
@@ -83,8 +92,8 @@ const GuessedItems: React.FC<GuessedItemsProps> = ({ targetLocation, guessedItem
           {revealedCategories.country ? (
             <span className="revealed-answer">{targetLocation.country}</span>
           ) : (
-            <span className={guessedItems.country ? 'guessed' : 'hidden'}>
-              {guessedItems.country ? targetLocation.country : '???'}
+            <span className={guessedItems.country ? "guessed" : "hidden"}>
+              {guessedItems.country ? targetLocation.country : "???"}
             </span>
           )}
         </div>
@@ -97,7 +106,7 @@ const GuessedItems: React.FC<GuessedItemsProps> = ({ targetLocation, guessedItem
                 <input
                   type="checkbox"
                   checked={revealedCategories.province}
-                  onChange={() => onToggleReveal('province')}
+                  onChange={() => onToggleReveal("province")}
                 />
                 <span className="reveal-slider"></span>
                 <span className="reveal-label">Reveal</span>
@@ -106,8 +115,8 @@ const GuessedItems: React.FC<GuessedItemsProps> = ({ targetLocation, guessedItem
             {revealedCategories.province ? (
               <span className="revealed-answer">{targetLocation.province}</span>
             ) : (
-              <span className={guessedItems.province ? 'guessed' : 'hidden'}>
-                {guessedItems.province ? targetLocation.province : '???'}
+              <span className={guessedItems.province ? "guessed" : "hidden"}>
+                {guessedItems.province ? targetLocation.province : "???"}
               </span>
             )}
           </div>
@@ -120,7 +129,7 @@ const GuessedItems: React.FC<GuessedItemsProps> = ({ targetLocation, guessedItem
               <input
                 type="checkbox"
                 checked={revealedCategories.city}
-                onChange={() => onToggleReveal('city')}
+                onChange={() => onToggleReveal("city")}
               />
               <span className="reveal-slider"></span>
               <span className="reveal-label">Reveal</span>
@@ -129,20 +138,22 @@ const GuessedItems: React.FC<GuessedItemsProps> = ({ targetLocation, guessedItem
           {revealedCategories.city ? (
             <span className="revealed-answer">{targetLocation.city}</span>
           ) : (
-            <span className={guessedItems.city ? 'guessed' : 'hidden'}>
-              {guessedItems.city ? targetLocation.city : '???'}
+            <span className={guessedItems.city ? "guessed" : "hidden"}>
+              {guessedItems.city ? targetLocation.city : "???"}
             </span>
           )}
         </div>
 
         <div className="guess-category">
           <div className="category-header">
-            <span className="category-label">Points of Interest (5pts each):</span>
+            <span className="category-label">
+              Points of Interest (5pts each):
+            </span>
             <label className="reveal-toggle">
               <input
                 type="checkbox"
                 checked={revealedCategories.pointsOfInterest}
-                onChange={() => onToggleReveal('pointsOfInterest')}
+                onChange={() => onToggleReveal("pointsOfInterest")}
               />
               <span className="reveal-slider"></span>
               <span className="reveal-label">Reveal</span>
@@ -150,17 +161,21 @@ const GuessedItems: React.FC<GuessedItemsProps> = ({ targetLocation, guessedItem
           </div>
           {revealedCategories.pointsOfInterest ? (
             <div className="revealed-answer poi-list">
-              {targetLocation.pointsOfInterest.join(', ')}
+              {targetLocation.pointsOfInterest.join(", ")}
             </div>
           ) : (
             <div className="poi-list">
               {targetLocation.pointsOfInterest.map((poi, index) => (
                 <span
                   key={index}
-                  className={guessedItems.pointsOfInterest.includes(poi) ? 'guessed' : 'hidden'}
+                  className={
+                    guessedItems.pointsOfInterest.includes(poi)
+                      ? "guessed"
+                      : "hidden"
+                  }
                 >
-                  {guessedItems.pointsOfInterest.includes(poi) ? poi : '???'}
-                  {index < targetLocation.pointsOfInterest.length - 1 && ', '}
+                  {guessedItems.pointsOfInterest.includes(poi) ? poi : "???"}
+                  {index < targetLocation.pointsOfInterest.length - 1 && ", "}
                 </span>
               ))}
             </div>

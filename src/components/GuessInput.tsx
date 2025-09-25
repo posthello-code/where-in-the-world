@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { FeedbackType } from '../types/game';
+import React, { useState } from "react";
+import { FeedbackType } from "../types/game";
 
 interface GuessInputProps {
   onGuess: (guess: string) => void;
@@ -7,17 +7,21 @@ interface GuessInputProps {
   feedback: { message: string; type: FeedbackType };
 }
 
-const GuessInput: React.FC<GuessInputProps> = ({ onGuess, gameActive, feedback }) => {
-  const [inputValue, setInputValue] = useState('');
+const GuessInput: React.FC<GuessInputProps> = ({
+  onGuess,
+  gameActive,
+  feedback,
+}) => {
+  const [inputValue, setInputValue] = useState("");
 
   const handleSubmit = () => {
     if (!gameActive || !inputValue.trim()) return;
     onGuess(inputValue);
-    setInputValue('');
+    setInputValue("");
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter') {
+    if (e.key === "Enter") {
       handleSubmit();
     }
   };

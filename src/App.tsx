@@ -1,17 +1,26 @@
-import React, { useEffect } from 'react';
-import { useGame } from './hooks/useGame';
-import GameHeader from './components/GameHeader';
-import GameMap from './components/GameMap';
-import GuessInput from './components/GuessInput';
-import GameControls from './components/GameControls';
-import LabelToggle from './components/LabelToggle';
-import MapStyleToggle from './components/MapStyleToggle';
-import GuessedItems from './components/GuessedItems';
-import GuessHistory from './components/GuessHistory';
-import './App.css';
+import React, { useEffect } from "react";
+import { useGame } from "./hooks/useGame";
+import GameHeader from "./components/GameHeader";
+import GameMap from "./components/GameMap";
+import GuessInput from "./components/GuessInput";
+import GameControls from "./components/GameControls";
+import LabelToggle from "./components/LabelToggle";
+import MapStyleToggle from "./components/MapStyleToggle";
+import GuessedItems from "./components/GuessedItems";
+import GuessHistory from "./components/GuessHistory";
+import "./App.css";
 
 const App: React.FC = () => {
-  const { gameState, feedback, startNewGame, handleGuess, giveUp, toggleLabels, toggleRevealCategory, toggleMapStyle } = useGame();
+  const {
+    gameState,
+    feedback,
+    startNewGame,
+    handleGuess,
+    giveUp,
+    toggleLabels,
+    toggleRevealCategory,
+    toggleMapStyle,
+  } = useGame();
 
   useEffect(() => {
     startNewGame();
@@ -23,8 +32,10 @@ const App: React.FC = () => {
         <GameHeader score={gameState.score} zoom={gameState.currentZoom} />
 
         <div className="instructions">
-          Study the map and type your guess below. Each wrong guess zooms out.<br />
-          <strong>Scoring:</strong> Country = 1pt | Province = 2pts | City = 3pts | Point of Interest = 5pts
+          Study the map and type your guess below. Each wrong guess zooms out.
+          <br />
+          <strong>Scoring:</strong> Country = 1pt | Province = 2pts | City =
+          3pts | Point of Interest = 5pts
         </div>
 
         <div className="toggles-container">

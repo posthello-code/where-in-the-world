@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 interface LabelToggleProps {
   showLabels: boolean;
@@ -7,7 +7,7 @@ interface LabelToggleProps {
 
 const LabelToggle: React.FC<LabelToggleProps> = ({ showLabels, onToggle }) => {
   return (
-    <label className={`label-toggle ${showLabels ? 'disabled' : ''}`}>
+    <label className={`label-toggle ${showLabels ? "disabled" : ""}`}>
       <span className="toggle-label">Show Labels</span>
       <div className="toggle-switch">
         <input
@@ -20,7 +20,7 @@ const LabelToggle: React.FC<LabelToggleProps> = ({ showLabels, onToggle }) => {
         <span className="toggle-slider"></span>
       </div>
       <span className="toggle-penalty">
-        {showLabels ? '(used this zoom)' : '(-1 point)'}
+        {showLabels ? "(used this zoom)" : "(-1 point)"}
       </span>
     </label>
   );

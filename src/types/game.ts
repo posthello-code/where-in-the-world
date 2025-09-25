@@ -11,7 +11,7 @@ export interface Location {
 
 export interface GuessResult {
   points: number;
-  type: 'country' | 'province' | 'city' | 'point of interest' | 'none';
+  type: "country" | "province" | "city" | "point of interest" | "none";
   match: string | null;
 }
 
@@ -21,7 +21,7 @@ export interface GuessHistory {
   timestamp: number;
 }
 
-export type MapStyle = 'street' | 'satellite';
+export type MapStyle = "street" | "satellite";
 
 export interface GameState {
   score: number;
@@ -45,4 +45,4 @@ export interface GameState {
   guessHistory: GuessHistory[];
 }
 
-export type FeedbackType = 'error' | 'wrong' | 'correct' | '';
+export type FeedbackType = "error" | "wrong" | "correct" | "";
