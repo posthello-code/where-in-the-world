@@ -16,3 +16,9 @@ repos:
         language: system
         files: ^(src/).*\.(ts|tsx)$
         pass_filenames: false
+  - repo: local
+    hooks:
+      - id: prettier
+        name: Prettier Formatting
+        entry: prettier . --write
+        language: system
