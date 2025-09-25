@@ -41,7 +41,6 @@ const GuessedItems: React.FC<GuessedItemsProps> = ({ targetLocation, guessedItem
 
     // Adjust for labels penalty (-1 per category, minimum 1 point per category)
     if (showLabels) {
-      const totalCategories = availableCategories.length;
       const poiCount = targetLocation.pointsOfInterest.length;
       // Each category loses 1 point, but minimum 1 point each
       // Country: 1-1 = 0, but min 1 = 1

@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import { GameState, GuessResult, Location, FeedbackType, GuessHistory, MapStyle } from '../types/game';
+import { GameState, GuessResult, Location, FeedbackType, GuessHistory } from '../types/game';
 import { locations } from '../data/locations';
 
 export const useGame = () => {

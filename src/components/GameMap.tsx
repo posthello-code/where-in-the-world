@@ -1,7 +1,7 @@
-import React, { useEffect, useRef, useCallback, useState } from 'react';
-import { Map } from 'react-map-gl/maplibre';
-import { DeckGL } from '@deck.gl/react';
-import { Location, MapStyle } from '../types/game';
+import React, { useEffect, useRef, useCallback, useState } from "react";
+import { Map, StyleSpecification } from "react-map-gl/maplibre";
+import { DeckGL } from "@deck.gl/react";
+import { Location, MapStyle } from "../types/game";
 
 interface GameMapProps {
   targetLocation: Location | null;
@@ -13,50 +13,55 @@ interface GameMapProps {
   onZoomOut: () => void;
 }
 
-const GameMap: React.FC<GameMapProps> = ({ targetLocation, zoom, gameActive, showLabels, mapStyle, onZoomIn, onZoomOut }) => {
+const GameMap: React.FC<GameMapProps> = ({
+  targetLocation,
+  zoom,
+  showLabels,
+  mapStyle,
+  onZoomIn,
+  onZoomOut,
+}) => {
   const mapRef = useRef(null);
 
   const getMapStyleUrl = useCallback(() => {
-    if (mapStyle === 'satellite') {
+    if (mapStyle === "satellite") {
       // Create satellite style with optional label overlay
       const satelliteStyle = {
-        "version": 8,
-        "sources": {
-          "satellite": {
-            "type": "raster",
-            "tiles": [
-              "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+        version: 8 as const,
+        sources: {
+          satellite: {
+            type: "raster",
+            tiles: [
+              "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
             ],
-            "tileSize": 256
-          }
+            tileSize: 256,
+          },
         },
-        "layers": [
+        layers: [
           {
-            "id": "satellite",
-            "type": "raster",
-            "source": "satellite"
-          }
-        ]
+            id: "satellite",
+            type: "raster",
+            source: "satellite",
+          },
+        ],
       };
 
       // Add label overlay when labels are enabled
       if (showLabels) {
-        satelliteStyle.sources.labels = {
-          "type": "raster",
-          "tiles": [
-            "https://tiles.stadiamaps.com/tiles/stamen_toner_labels/{z}/{x}/{y}.png"
+        (satelliteStyle.sources as any).labels = {
+          type: "raster",
+          tiles: [
+            "https://tiles.stadiamaps.com/tiles/stamen_toner_labels/{z}/{x}/{y}.png",
           ],
-          "tileSize": 256,
-          "attribution": "© Stadia Maps © Stamen Design © OpenMapTiles © OpenStreetMap contributors"
+          tileSize: 256,
+          attribution:
+            "© Stadia Maps © Stamen Design © OpenMapTiles © OpenStreetMap contributors",
         };
 
         satelliteStyle.layers.push({
-          "id": "labels",
-          "type": "raster",
-          "source": "labels",
-          "paint": {
-            "raster-opacity": 0.9
-          }
+          id: "labels",
+          type: "raster",
+          source: "labels",
         });
       }
 
@@ -73,51 +78,56 @@ const GameMap: React.FC<GameMapProps> = ({ targetLocation, zoom, gameActive, sho
     latitude: targetLocation?.lat || 0,
     zoom: zoom,
     pitch: 0,
-    bearing: 0
+    bearing: 0,
   });
 
-  const onViewStateChange = useCallback((evt: any) => {
-    const newViewState = { ...evt.viewState };
+  const onViewStateChange = useCallback(
+    (evt: any) => {
+      const newViewState = { ...evt.viewState };
 
-    // Only allow pan changes, not zoom changes
-    newViewState.zoom = viewState.zoom;
+      // Only allow pan changes, not zoom changes
+      newViewState.zoom = viewState.zoom;
 
-    setViewState(newViewState);
-  }, [viewState.zoom]);
+      setViewState(newViewState);
+    },
+    [viewState.zoom]
+  );
 
   // Update view state when game zoom or target location changes
   useEffect(() => {
     if (targetLocation) {
       const randomOffset = 0.01;
-      const offsetLat = targetLocation.lat + (Math.random() - 0.5) * randomOffset;
-      const offsetLng = targetLocation.lng + (Math.random() - 0.5) * randomOffset;
+      const offsetLat =
+        targetLocation.lat + (Math.random() - 0.5) * randomOffset;
+      const offsetLng =
+        targetLocation.lng + (Math.random() - 0.5) * randomOffset;
 
       setViewState({
         longitude: offsetLng,
         latitude: offsetLat,
         zoom: zoom,
         pitch: 0,
-        bearing: 0
+        bearing: 0,
       });
     }
   }, [targetLocation, zoom]);
 
   const handleZoomIn = () => {
     if (viewState.zoom < 20) {
-      setViewState(prev => ({ ...prev, zoom: prev.zoom + 1 }));
+      setViewState((prev) => ({ ...prev, zoom: prev.zoom + 1 }));
       onZoomIn();
     }
   };
 
   const handleZoomOut = () => {
     if (viewState.zoom > zoom) {
-      setViewState(prev => ({ ...prev, zoom: prev.zoom - 1 }));
+      setViewState((prev) => ({ ...prev, zoom: prev.zoom - 1 }));
       onZoomOut();
     }
   };
 
   return (
-    <div style={{ width: '100%', height: '100%', position: 'relative' }}>
+    <div style={{ width: "100%", height: "100%", position: "relative" }}>
       {/* Zoom Controls */}
       <div className="zoom-controls">
         <button
@@ -146,22 +156,20 @@ const GameMap: React.FC<GameMapProps> = ({ targetLocation, zoom, gameActive, sho
           doubleClickZoom: false,
           keyboard: false,
           touchZoom: false,
-          touchRotate: false
+          touchRotate: false,
         }}
         onViewStateChange={onViewStateChange}
         layers={[]}
       >
         <Map
           ref={mapRef}
-          mapStyle={getMapStyleUrl()}
+          mapStyle={getMapStyleUrl() as StyleSpecification}
           interactive={true}
           scrollZoom={false}
           doubleClickZoom={false}
           dragPan={false}
           dragRotate={false}
-          touchZoom={false}
-          touchRotate={false}
-          attributionControl={true}
+          attributionControl={{} as any}
         />
       </DeckGL>
     </div>

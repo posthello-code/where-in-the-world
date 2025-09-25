@@ -21,6 +21,7 @@
 # Build outputs
 dist/
 build/
+*.tsbuildinfo
 
 # IDE files
 .vscode/
